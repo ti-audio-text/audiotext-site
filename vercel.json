@@ -3,7 +3,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/(.*)",
+      "source": "/((?!p/).*)",
       "headers": [
         {
           "key": "X-Content-Type-Options",
@@ -98,6 +98,14 @@
     {
       "source": "/api/:path*",
       "destination": "https://api.audiotext.com.br/:path*"
+    },
+    {
+      "source": "/l/:token",
+      "destination": "https://at-orcamento-preview.at-orcamento.workers.dev/l/:token"
+    },
+    {
+      "source": "/p/:token",
+      "destination": "https://at-orcamento-preview.at-orcamento.workers.dev/p/:token"
     }
   ],
   "redirects": [

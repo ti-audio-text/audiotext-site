@@ -8,6 +8,8 @@ Allow: /
 Disallow: /legal
 Disallow: /termos-e-condicoes-app
 Disallow: /selecao-temp
+Disallow: /l/
+Disallow: /p/
 
 # Bots de IA — acesso explicitamente permitido
 User-agent: GPTBot
