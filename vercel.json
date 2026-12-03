@@ -101,11 +101,11 @@
     },
     {
       "source": "/l/:token",
-      "destination": "https://at-orcamento-preview.at-orcamento.workers.dev/l/:token"
+      "destination": "https://at-orcamento.at-orcamento.workers.dev/l/:token"
     },
     {
       "source": "/p/:token",
-      "destination": "https://at-orcamento-preview.at-orcamento.workers.dev/p/:token"
+      "destination": "https://at-orcamento.at-orcamento.workers.dev/p/:token"
     }
   ],
   "redirects": [
