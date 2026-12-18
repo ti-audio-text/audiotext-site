@@ -12,6 +12,14 @@
      O aviso aparece a partir de "inicio" e some sozinho depois de "fim",
      sem precisar de novo deploy.
 
+  OPCIONAIS
+  "linhas": lista de { rotulo, texto, tipo } exibida abaixo do corpo. O tipo
+  "fechado" pinta o rótulo de vermelho e "aberto" pinta de verde. Linha sem
+  rótulo mostra só o texto.
+  "fecho": frase final em destaque.
+  "tema": "natal" troca o visual pelo cartão de Natal, centralizado e com
+  título em caixa alta.
+
   REGRAS
   Só o primeiro aviso dentro da janela de datas é exibido. Se nenhum estiver
   na janela, nada é renderizado e o componente não faz mais nada.
@@ -20,6 +28,30 @@
 */
 
 window.AT_SITE_NOTICES = [
+  {
+    id: "recesso-fim-de-ano-2026",
+    tema: "natal",
+    titulo: "Recesso de final de ano",
+    corpo:
+      "De 19/12 a 03/01 estaremos em recesso, com atendimento em horários limitados.",
+    linhas: [
+      {
+        rotulo: "Sem expediente",
+        texto: "21, 22, 24, 25, 28, 29 e 31/12 e 01/01",
+        tipo: "fechado",
+      },
+      {
+        rotulo: "Plantão, com atendimento normal",
+        texto: "23 e 30/12, das 9h às 18h",
+        tipo: "aberto",
+      },
+      { texto: "Retornamos no dia 04/01." },
+    ],
+    fecho: "Feliz Natal e um ótimo Ano Novo a todos!",
+    botao: "Entendi",
+    inicio: "2026-12-18T00:00:00-03:00",
+    fim: "2027-01-03T23:59:59-03:00",
+  },
   {
     id: "feriado-nsl-2026",
     titulo: "Aviso de feriado",
