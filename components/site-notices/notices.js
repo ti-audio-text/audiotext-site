@@ -54,6 +54,47 @@
     return null;
   }
 
+  /* ---------- tema de Natal ---------- */
+  // Desenho fixo do próprio módulo, sem nenhum texto vindo da config.
+  var CENA_NATAL =
+    '<svg viewBox="0 0 380 124" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">' +
+    '<circle cx="66" cy="32" r="13" fill="#f3e9c6"/>' +
+    '<g fill="#3f5287"><path d="M300 60l22 48h-44z"/><path d="M336 70l18 38h-36z"/><path d="M92 72l18 36h-36z"/></g>' +
+    '<path d="M184 98h12v14h-12z" fill="#7a5230"/>' +
+    '<path d="M190 22l22 32h-44z" fill="#2f8f5b"/><path d="M190 40l30 38h-60z" fill="#28804f"/><path d="M190 60l40 42h-80z" fill="#217044"/>' +
+    '<path d="M190 8l3 8h9l-7 5 3 9-8-5-8 5 3-9-7-5h9z" fill="#f6c445"/>' +
+    '<g class="at-notice-luzes"><circle cx="184" cy="46" r="3" fill="#f6c445"/><circle cx="200" cy="50" r="3" fill="#e5484d"/>' +
+    '<circle cx="174" cy="71" r="3" fill="#e5484d"/><circle cx="192" cy="70" r="3" fill="#8ec5ff"/><circle cx="208" cy="73" r="3" fill="#f6c445"/>' +
+    '<circle cx="166" cy="95" r="3" fill="#8ec5ff"/><circle cx="190" cy="93" r="3" fill="#f6c445"/><circle cx="214" cy="96" r="3" fill="#e5484d"/></g>' +
+    '<path d="M0 110Q95 96 190 108T380 104V124H0z" fill="#fff"/></svg>';
+
+  function criaCenaNatal() {
+    var cena = document.createElement("div");
+    cena.className = "at-notice-cena";
+    cena.setAttribute("aria-hidden", "true");
+    cena.innerHTML = CENA_NATAL;
+    for (var i = 0; i < 24; i++) {
+      var floco = document.createElement("span");
+      var lado = 2 + (i % 3) * 1.5 + "px";
+      floco.className = "at-notice-floco";
+      floco.style.left = ((i * 37) % 100) + "%";
+      floco.style.top = ((i * 29) % 90) - 8 + "px";
+      floco.style.width = lado;
+      floco.style.height = lado;
+      floco.style.animationDuration = 4 + ((i * 7) % 5) + "s";
+      floco.style.animationDelay = "-" + ((i * 13) % 9) + "s";
+      cena.appendChild(floco);
+    }
+    return cena;
+  }
+
+  function paragrafo(classe, texto) {
+    var p = document.createElement("p");
+    p.className = classe;
+    p.textContent = texto;
+    return p;
+  }
+
   /* ---------- render ---------- */
   function carregaCss() {
     if (document.querySelector('link[data-at-notices="1"]')) return;
@@ -70,7 +111,8 @@
 
     var caixa = document.createElement("aside");
     caixa.id = "at-notice";
-    caixa.className = "at-notice";
+    caixa.className =
+      aviso.tema === "natal" ? "at-notice at-notice-natal" : "at-notice";
     caixa.setAttribute("role", "status");
     caixa.setAttribute("aria-live", "polite");
     caixa.setAttribute("aria-label", aviso.titulo || "Aviso");
@@ -94,9 +136,24 @@
     ok.className = "at-notice-botao";
     ok.textContent = aviso.botao || "Entendi";
 
+    if (aviso.tema === "natal") caixa.appendChild(criaCenaNatal());
     caixa.appendChild(fechar);
     caixa.appendChild(titulo);
     caixa.appendChild(corpo);
+    (aviso.linhas || []).forEach(function (linha) {
+      var p = paragrafo("at-notice-linha", "");
+      if (linha.rotulo) {
+        var rotulo = document.createElement("strong");
+        rotulo.className =
+          "at-notice-rotulo at-notice-rotulo-" +
+          (linha.tipo === "fechado" ? "fechado" : "aberto");
+        rotulo.textContent = linha.rotulo;
+        p.appendChild(rotulo);
+      }
+      p.appendChild(document.createTextNode(linha.texto || ""));
+      caixa.appendChild(p);
+    });
+    if (aviso.fecho) caixa.appendChild(paragrafo("at-notice-fecho", aviso.fecho));
     caixa.appendChild(ok);
     caixa.style.zIndex = String(Z_INDEX_ABAIXO_DO_CONSENT);
 

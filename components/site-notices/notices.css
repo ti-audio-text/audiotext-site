@@ -128,3 +128,150 @@
     transition: none;
   }
 }
+
+/* ---------- linhas e fecho (opcionais) ---------- */
+.at-notice-linha {
+  margin: 0 0 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #4a5568;
+}
+
+.at-notice-rotulo {
+  display: block;
+  font-weight: 600;
+}
+
+.at-notice-rotulo-fechado {
+  color: #a32d2d;
+}
+
+.at-notice-rotulo-aberto {
+  color: #217044;
+}
+
+.at-notice-fecho {
+  margin: 4px 0 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #2e3b6b;
+}
+
+/* ---------- tema de Natal ---------- */
+.at-notice-natal {
+  padding: 0 20px 18px;
+  border-left-width: 1px;
+  border-left-color: #e2e8f0;
+  border-radius: 12px;
+  text-align: center;
+  max-height: calc(100vh - 24px);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.at-notice-cena {
+  position: relative;
+  aspect-ratio: 380 / 124;
+  margin: 0 -20px 10px;
+  background: #2e3b6b;
+  overflow: hidden;
+}
+
+.at-notice-cena svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 2px);
+}
+
+.at-notice-floco {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  opacity: 0.9;
+  animation: at-notice-neve linear infinite;
+}
+
+.at-notice-luzes circle {
+  animation: at-notice-luz 2.4s ease-in-out infinite;
+}
+
+.at-notice-luzes circle:nth-child(3n + 2) {
+  animation-delay: 0.6s;
+}
+
+.at-notice-luzes circle:nth-child(3n) {
+  animation-delay: 1.3s;
+}
+
+@keyframes at-notice-neve {
+  from {
+    transform: translate(0, -100px);
+  }
+  to {
+    transform: translate(12px, 130px);
+  }
+}
+
+@keyframes at-notice-luz {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.at-notice-natal .at-notice-titulo {
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.at-notice-natal .at-notice-corpo {
+  margin-bottom: 10px;
+}
+
+.at-notice-natal .at-notice-botao {
+  width: 100%;
+}
+
+.at-notice-natal .at-notice-x {
+  color: #ffffff;
+}
+
+.at-notice-natal .at-notice-x:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.at-notice-natal .at-notice-x:focus-visible {
+  outline-color: #ffffff;
+  outline-offset: -4px;
+}
+
+@media (max-width: 480px) {
+  .at-notice-natal {
+    padding: 0 16px 14px;
+    max-height: calc(100vh - 16px);
+  }
+
+  .at-notice-cena {
+    margin: 0 -16px 8px;
+  }
+
+  .at-notice-linha {
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+
+  .at-notice-fecho {
+    margin: 2px 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .at-notice-floco,
+  .at-notice-luzes circle {
+    animation: none;
+  }
+}
